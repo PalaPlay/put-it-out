@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Put It Out – A VR game for Meta Quest | Palaplay</title>
+  <meta name="description" content="Put It Out is a single-player, offline VR game for Meta Quest by Palaplay, an independent game studio.">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+
+  <style>
+    :root {
+      --cream: #fff7ec;
+      --paper: #ffffff;
+      --ink: #2a1645;
+      --muted: #6a5a80;
+      --orange: #f98a3c;
+      --orange-dark: #c2570c;
+      --yellow: #ffc83d;
+      --line: #f0e0cc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    a {
+      color: var(--orange-dark);
+      overflow-wrap: anywhere;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* top bar */
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .topbar nav ul {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .topbar nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .96rem;
+    }
+
+    .topbar nav a:hover {
+      color: var(--orange-dark);
+    }
+
+    /* hero */
+    .hero {
+      text-align: center;
+      padding: 56px 0 64px;
+      background: radial-gradient(ellipse at 50% 0%, #ffe3c4 0%, var(--cream) 62%);
+    }
+
+    .hero img {
+      width: min(380px, 80%);
+      height: auto;
+    }
+
+    .hero h1 {
+      margin: 8px 0 6px;
+      font-size: 1.7rem;
+      line-height: 1.3;
+    }
+
+    .hero p.lead {
+      max-width: 560px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 999px;
+      letter-spacing: .01em;
+    }
+
+    .badge span {
+      color: var(--yellow);
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    section.alt {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin: 0 0 14px;
+      line-height: 1.25;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 5px;
+      background: var(--orange);
+      border-radius: 3px;
+      margin-top: 10px;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    .facts {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .facts li {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .facts strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .facts span {
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    .cards {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 22px;
+    }
+
+    .card {
+      background: var(--cream);
+      border: 2px dashed #f2c79e;
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+
+    .card .art {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #b79c82;
+      font-size: .9rem;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 32px;
+      grid-template-columns: 1fr;
+      align-items: center;
+    }
+
+    @media (min-width: 760px) {
+      .about-grid {
+        grid-template-columns: 240px 1fr;
+      }
+    }
+
+    .about-grid img {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .links {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .links a {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+
+    .links a:hover {
+      background: var(--orange-dark);
+    }
+
+    footer {
+      background: var(--ink);
+      color: #e9defa;
+      padding: 32px 0;
+      font-size: .95rem;
+    }
+
+    footer a {
+      color: var(--yellow);
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      justify-content: space-between;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 560px) {
+      .topbar .wrap {
+        flex-direction: column;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        gap: 6px;
+      }
+
+      .topbar nav ul {
+        gap: 16px;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 36px 0 44px;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Palaplay home"><img src="assets/palaplay-logo.png" alt="Palaplay"></a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#game">The game</a></li>
+          <li><a href="#characters">Characters</a></li>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <img src="assets/logo.png" alt="Put It Out!">
+        <h1 id="hero-title">A single-player VR game for Meta Quest</h1>
+        <p class="lead">Fires are spreading and it is up to you to put them out. Play fully offline, with no account needed.</p>
+        <span class="badge">Coming soon to <span>Meta Quest</span></span>
+      </div>
+    </section>
+
+    <section id="game" class="alt">
+      <div class="wrap">
+        <h2>About the game</h2>
+        <p><strong>Put It Out</strong> is a virtual reality game made for Meta Quest headsets. You play alone, in your own space, and your job is simple: put the fires out.</p>
+        <ul class="facts">
+          <li><strong>Made for Meta Quest</strong><span>Built for standalone Meta Quest headsets.</span></li>
+          <li><strong>Single-player</strong><span>No lobbies and no waiting. Just you and the fires.</span></li>
+          <li><strong>Fully offline</strong><span>No internet, account or sign-up needed to play.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="characters">
+      <div class="wrap">
+        <h2>Meet the characters</h2>
+        <p>Things are heating up in Put It Out, and these three are right in the middle of it.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="art" aria-hidden="true">Artwork coming soon</div>
+            <h3>Hottie</h3>
+          </article>
+          <article class="card">
+            <div class="art" aria-hidden="true">Artwork coming soon</div>
+            <h3>Hotmama</h3>
+          </article>
+          <article class="card">
+            <div class="art" aria-hidden="true">Artwork coming soon</div>
+            <h3>Racat</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="alt">
+      <div class="wrap">
+        <div class="about-grid">
+          <img src="assets/palaplay-logo.png" alt="Palaplay logo: an orange play-button character with a wind-up key">
+          <div>
+            <h2>About Palaplay</h2>
+            <p>Palaplay is an independent game studio. We make VR games for Meta Quest, and Put It Out is the game we are releasing now.</p>
+            <p>We are a small team, and we share what we are building on our social channels.</p>
+            <ul class="links">
+              <li><a href="https://www.tiktok.com/@palaplaygames" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+              <li><a href="https://www.instagram.com/palaplaygames/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a href="https://www.youtube.com/@PalaplayGameSTD" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>Questions, feedback, support or press: write to us at <a href="mailto:Research.tech.aus@gmail.com">Research.tech.aus@gmail.com</a>.</p>
+        <p>You can read how we handle information in our <a href="privacy-policy">Privacy Policy</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Palaplay. All rights reserved.</p>
+      <p><a href="privacy-policy">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
